@@ -238,16 +238,11 @@
 
   <footer>© <span id="year"></span> Tu empresa. Todos los derechos reservados.</footer>
 
-  <!-- Configuración privada local (ignorada por Git). Si no existe, se usa modo demostración. -->
-  <script src="config.local.js"></script>
+
 
   <script>
-    // ─────────────────────────────────────────────────────────────
-    // CONFIGURACIÓN: la URL se toma de config.local.js (archivo privado,
-    // ignorado por Git). Allí pegaste la Production URL del nodo "Formulario".
-    // Si no existe ese archivo, se usa el modo demostración.
-    // ─────────────────────────────────────────────────────────────
-    const ENDPOINT = (typeof window !== "undefined" && window.N8N_FORM_URL) || "";
+  
+    const ENDPOINT = "https://yoel-dev.app.n8n.cloud/form/stlabs-cotizacion_v3"
 
     const form = document.getElementById("leadForm");
     const statusBox = document.getElementById("status");
