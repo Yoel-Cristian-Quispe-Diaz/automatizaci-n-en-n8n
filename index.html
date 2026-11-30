@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soluciones a tu medida | Solicita tu pedido</title>
+  <meta name="description" content="Cuéntanos qué necesitas y te respondemos con una propuesta personalizada." />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --bg: #f9fafb;
+      --white: #ffffff;
+      --success: #059669;
+      --error: #dc2626;
+      --radius: 14px;
+      --shadow: 0 20px 45px rgba(17, 24, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+      color: var(--white);
+      padding: 72px 20px 120px;
+      text-align: center;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 auto 16px;
+      max-width: 760px;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .benefits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 28px;
+      margin: 32px auto 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .benefits li::before { content: "✓ "; color: #a7f3d0; font-weight: 700; }
+
+    .container {
+      max-width: 920px;
+      margin: -72px auto 0;
+      padding: 0 20px 72px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 5vw, 44px);
+    }
+
+    .card-head { text-align: center; margin-bottom: 32px; }
+    .card-head h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .card-head p { margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.9rem; font-weight: 600; }
+    label .req { color: var(--error); }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    input::placeholder, textarea::placeholder { color: #9ca3af; }
+
+    input:focus, textarea:focus {
+      background: var(--white);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    textarea { resize: vertical; min-height: 130px; }
+
+    .hint { font-size: 0.78rem; color: var(--muted); }
+
+    .error-msg { font-size: 0.8rem; color: var(--error); min-height: 1em; }
+
+    .invalid input, .invalid textarea { border-color: var(--error); background: #fef2f2; }
+
+    .actions { grid-column: 1 / -1; margin-top: 6px; }
+
+    button {
+      width: 100%;
+      padding: 14px 20px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--primary);
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button:hover:not(:disabled) { background: var(--primary-dark); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: 0.7; cursor: progress; }
+
+    .status {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    .status.show { display: block; }
+    .status.ok { color: var(--success); background: #ecfdf5; border: 1px solid #a7f3d0; }
+    .status.bad { color: var(--error); background: #fef2f2; border: 1px solid #fecaca; }
+
+    footer { text-align: center; padding: 0 20px 40px; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding-bottom: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <span class="badge">Atención personalizada</span>
+    <h1>Tu idea, nuestro próximo proyecto</h1>
+    <p>Cuéntanos qué necesitas y te respondemos con una propuesta clara, rápida y hecha a tu medida.</p>
+    <ul class="benefits">
+      <li>Respuesta en 24 h</li>
+      <li>Sin compromiso</li>
+      <li>Presupuesto a medida</li>
+    </ul>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-head">
+        <h2>Solicita tu pedido</h2>
+        <p>Completa el formulario y nos pondremos en contacto contigo.</p>
+      </div>
+
+      <form id="leadForm" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="nombre">Nombre <span class="req">*</span></label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" autocomplete="name" required maxlength="100" />
+            <span class="error-msg" data-error-for="nombre"></span>
+          </div>
+
+          <div class="field">
+            <label for="empresa">Empresa <span class="req">*</span></label>
+            <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization" required maxlength="100" />
+            <span class="error-msg" data-error-for="empresa"></span>
+          </div>
+
+          <div class="field">
+            <label for="correo">Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="correo" name="correo" placeholder="nombre@empresa.com" autocomplete="email" required maxlength="150" />
+            <span class="error-msg" data-error-for="correo"></span>
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+591 70000000" autocomplete="tel" maxlength="30" />
+            <span class="error-msg" data-error-for="telefono"></span>
+          </div>
+
+          <div class="field full">
+            <label for="pedido">Pedido del cliente <span class="req">*</span></label>
+            <textarea id="pedido" name="pedido" placeholder="Describe lo que necesitas: producto, cantidad, plazo o cualquier detalle importante..." required maxlength="2000"></textarea>
+            <span class="hint">Cuéntanos los detalles que consideres relevantes.</span>
+            <span class="error-msg" data-error-for="pedido"></span>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn">Enviar solicitud</button>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Tu empresa. Todos los derechos reservados.</footer>
+
+  <!-- Configuración privada local (ignorada por Git). Si no existe, se usa modo demostración. -->
+  <script src="config.local.js"></script>
+
+  <script>
+    // ─────────────────────────────────────────────────────────────
+    // CONFIGURACIÓN: la URL se toma de config.local.js (archivo privado,
+    // ignorado por Git). Allí pegaste la Production URL del nodo "Formulario".
+    // Si no existe ese archivo, se usa el modo demostración.
+    // ─────────────────────────────────────────────────────────────
+    const ENDPOINT = (typeof window !== "undefined" && window.N8N_FORM_URL) || "";
+
+    const form = document.getElementById("leadForm");
+    const statusBox = document.getElementById("status");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Alineado con la validación del nodo "Validar datos" de tu workflow.
+    const validators = {
+      nombre: v => v.trim().length >= 2 || "Ingresa tu nombre (mínimo 2 caracteres).",
+      empresa: v => v.trim().length >= 1 || "Ingresa el nombre de tu empresa.",
+      correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || "Ingresa un correo válido.",
+      telefono: v => true,
+      pedido: v => (v.trim().length >= 10 && v.trim().split(/\s+/).length >= 2) || "Describe tu pedido (mínimo 10 caracteres y 2 palabras)."
+    };
+
+    function setError(field, message) {
+      const wrapper = field.closest(".field");
+      const slot = form.querySelector(`[data-error-for="${field.name}"]`);
+      wrapper.classList.toggle("invalid", Boolean(message));
+      slot.textContent = message || "";
+    }
+
+    function validate() {
+      let firstInvalid = null;
+      Object.keys(validators).forEach(name => {
+        const field = form.elements[name];
+        const result = validators[name](field.value);
+        const message = result === true ? "" : result;
+        setError(field, message);
+        if (message && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) firstInvalid.focus();
+      return !firstInvalid;
+    }
+
+    Object.keys(validators).forEach(name => {
+      const field = form.elements[name];
+      field.addEventListener("input", () => {
+        if (field.closest(".field").classList.contains("invalid")) setError(field, "");
+      });
+    });
+
+    function showStatus(text, type) {
+      statusBox.textContent = text;
+      statusBox.className = `status show ${type}`;
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      statusBox.className = "status";
+
+      if (!validate()) {
+        showStatus("Revisa los campos marcados en rojo.", "bad");
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        if (ENDPOINT) {
+          // El Form Trigger de n8n exige multipart/form-data con claves
+          // field-0..field-4, en el mismo orden de "formFields.values" del JSON.
+          const body = new FormData();
+          body.append("field-0", data.nombre);          // Nombre y apellido
+          body.append("field-1", data.empresa);         // Empresa
+          body.append("field-2", data.correo);          // Email
+          body.append("field-3", data.telefono);        // Teléfono
+          body.append("field-4", data.pedido);          // Pedido
+          const response = await fetch(ENDPOINT, { method: "POST", body });
+          if (!response.ok) throw new Error("Error al enviar");
+        } else {
+          // Modo demostración: guarda el envío en el navegador.
+          const guardados = JSON.parse(localStorage.getItem("solicitudes") || "[]");
+          guardados.push({ ...data, fecha: new Date().toISOString() });
+          localStorage.setItem("solicitudes", JSON.stringify(guardados));
+        }
+
+        form.reset();
+        showStatus(
+          ENDPOINT
+            ? "¡Gracias! Recibimos tu solicitud y te contactaremos pronto."
+            : "¡Gracias! Solicitud guardada en modo demostración (configura ENDPOINT para enviarla a n8n).",
+          "ok"
+        );
+      } catch (error) {
+        showStatus("No pudimos enviar tu solicitud. Inténtalo nuevamente.", "bad");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar solicitud";
+      }
+    });
+  </script>
+</body>
+</html>

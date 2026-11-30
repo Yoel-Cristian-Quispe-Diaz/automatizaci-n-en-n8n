@@ -1,0 +1,14 @@
+# Configuración privada (NO subir al repositorio)
+config.local.json
+config.local.js
+
+# Workflow privado ya resuelto (contiene IDs y credenciales reales)
+ST.LABS - Nivel 2 (import n8n Cloud).json
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
