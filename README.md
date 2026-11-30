@@ -204,8 +204,4 @@ Guarda una fila por cliente:
 - **Sheets no guarda:** el equipo y el cliente reciben el aviso con el estado del fallo.
 - **Telegram o Gmail fallan:** los demás avisos siguen enviándose.
 
----
 
-## Documentación completa
-
-Para ver el detalle de cada nodo, las columnas exactas y el manejo de los datos, consulta `README_documentacion.md`.
