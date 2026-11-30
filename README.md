@@ -32,12 +32,8 @@ Cliente → Página web → n8n → IA → Inventario
 | --- | --- |
 | `index.html` | La página web con el formulario que ve el cliente. |
 | `ST.LABS - Automatización de cotizaciones.json` | El workflow de n8n para importar. Tiene valores pendientes por completar. |
-| `ST.LABS - Nivel 2 (import n8n Cloud).json` | El mismo workflow con los datos ya cargados, listo para importar. |
-| `config.local.js` | Guarda la dirección del formulario que usa la página web. |
-| `config.local.json` | Guarda los datos de conexión: planilla, chat, correos y credenciales. |
 | `diagrama n8n.png` | Imagen del flujo dentro de n8n. |
 | `README.md` | Esta guía rápida. |
-| `README_documentacion.md` | Documentación detallada, nodo por nodo. |
 
 ---
 
